@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import jwt from "jsonwebtoken";
+import { HydratedDocument } from "mongoose";
 import { IUser } from "../modules/auth/auth.model";
 // @ts-ignore
 import { IRole } from "../modules/role/role.interface";
@@ -19,10 +20,10 @@ export const generateToken = (user: IUser) => {
 };
 
 // New function — for Role/staff users only
-export const generateRoleToken = (role: IRole) => {
+export const generateRoleToken = (role: HydratedDocument<IRole>) => {
   const payload = {
     userId: role._id,
-    name: role.employeeName,
+    name: role.username,
     email: role.email,
     role: role.role,
     permissions: role.permissions,
